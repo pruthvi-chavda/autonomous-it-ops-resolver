@@ -2,9 +2,12 @@ langgraph
 langchain 
 langchain-groq
 qdrant-client
+langchain_qdrant
+langchain_ollama
 fastmcp 
 fastapi
 uvicorn 
 pydantic
 streamlit
 python-dotenv
+fastembed
