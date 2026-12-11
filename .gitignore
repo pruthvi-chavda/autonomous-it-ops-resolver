@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+data/checkpoints.db
+data/*.db-wal
+data/*.db-shm,
+.pytest_cache/.
+data/it_ops.db
+venv

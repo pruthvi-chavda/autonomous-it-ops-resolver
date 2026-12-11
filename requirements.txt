@@ -1,0 +1,10 @@
+langgraph
+langchain 
+langchain-groq
+qdrant-client
+fastmcp 
+fastapi
+uvicorn 
+pydantic
+streamlit
+python-dotenv
