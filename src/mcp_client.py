@@ -11,6 +11,7 @@ async def _check_server_health_async(server_id: str) -> dict:
 
 
 def check_server_health_sync(server_id: str) -> dict:
+    """Fetch live CPU, memory, and status telemetry for a given server_id."""
     return asyncio.run(_check_server_health_async(server_id))
 
 

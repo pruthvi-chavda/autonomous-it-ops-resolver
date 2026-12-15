@@ -14,6 +14,9 @@ def get_sql_schema()->str:
 
 
 def run_read_only_sql(query:str) ->str:
+    """ 
+    Execute a read-only SQL query against the database 
+    """
 
     try:
         safe_query = validate_read_only_sql(query)
