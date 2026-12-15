@@ -8,6 +8,7 @@ class SupervisorDecision(BaseModel):
 class ChunkGrade(BaseModel):
         is_relevant : bool
         reason: str
+        rewritten_query: str | None    
 
 class ProposedAction(BaseModel):
         action_type: Literal["restart_server", "reset_user_password", "escalate", "none"]
