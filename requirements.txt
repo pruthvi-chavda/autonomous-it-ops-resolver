@@ -12,3 +12,4 @@ streamlit
 python-dotenv
 fastembed
 sentence_transformers
+langgraph-checkpoint-sqlite
