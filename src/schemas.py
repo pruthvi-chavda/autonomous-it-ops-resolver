@@ -17,3 +17,7 @@ class ProposedAction(BaseModel):
         risk_level:Literal["low", "high"]
         requires_hitl: bool
         reason: str
+
+class InitialDecision(BaseModel):
+    is_it_ops: bool
+    rejection_message: str | None
