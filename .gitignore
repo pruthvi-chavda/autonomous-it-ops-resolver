@@ -8,3 +8,5 @@ data/*.db-shm,
 data/it_ops.db
 venv
 checkpoints.db
+*.db-wal
+*.db-shm
