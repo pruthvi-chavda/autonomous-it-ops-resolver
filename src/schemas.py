@@ -21,3 +21,11 @@ class ProposedAction(BaseModel):
 class InitialDecision(BaseModel):
     is_it_ops: bool
     rejection_message: str | None
+
+
+class TicketRequest(BaseModel):
+   ticket_id :str
+   ticket_text : str
+
+class ApproveTicket(BaseModel):
+    decision: Literal["approved", "rejected"]
