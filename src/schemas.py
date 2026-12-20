@@ -29,3 +29,9 @@ class TicketRequest(BaseModel):
 
 class ApproveTicket(BaseModel):
     decision: Literal["approved", "rejected"]
+
+class HealthResponse(BaseModel):
+    status: str
+    qdrant_connected: bool
+    collection_name: str
+    indexed_points: int
