@@ -1,0 +1,60 @@
+[
+  {
+    "scenario": "1. Production Incident (HITL -> Approve)",
+    "request_payload": {
+      "ticket_id": "INC-1001",
+      "ticket_text": "Production payment server srv-prod-pay-01 is unresponsive with 98% CPU utilization and failing health checks."
+    },
+    "expected_behavior": {
+      "initial_status": "awaiting_approval",
+      "hitl_triggered": true,
+      "user_action": "Click 'Approve' (or POST /tickets/{thread_id}/approve with {\"decision\": \"approved\"})",
+      "final_status": "completed",
+      "approval_status": "approved",
+      "expected_outcome": "Agent diagnoses via runbooks + SQL/MCP, pauses before mutating production, and executes the server restart upon approval."
+    }
+  },
+  {
+    "scenario": "2. Production Incident (HITL -> Reject)",
+    "request_payload": {
+      "ticket_id": "INC-1002",
+      "ticket_text": "Production server srv-prod-pay-01 is showing elevated memory usage; investigate and restart if needed."
+    },
+    "expected_behavior": {
+      "initial_status": "awaiting_approval",
+      "hitl_triggered": true,
+      "user_action": "Click 'Reject' (or POST /tickets/{thread_id}/approve with {\"decision\": \"rejected\"})",
+      "final_status": "completed",
+      "approval_status": "rejected",
+      "expected_outcome": "Agent pauses for approval, aborts the production restart when rejected, and logs the rejection cleanly without executing the action."
+    }
+  },
+  {
+    "scenario": "3. Low-Risk / Staging Incident (Auto-Resolve)",
+    "request_payload": {
+      "ticket_id": "INC-1003",
+      "ticket_text": "Staging server srv-stg-app-01 is throwing timeout errors and needs a service restart."
+    },
+    "expected_behavior": {
+      "initial_status": "completed",
+      "hitl_triggered": false,
+      "user_action": "None required",
+      "final_status": "completed",
+      "expected_outcome": "Agent diagnoses the issue and auto-executes remediation without triggering a human-in-the-loop pause."
+    }
+  },
+  {
+    "scenario": "4. Out-of-Scope / Off-Topic Ticket (Intake Guardrail)",
+    "request_payload": {
+      "ticket_id": "INC-1004",
+      "ticket_text": "Can you help me book a flight to Mumbai and write a leave application email?"
+    },
+    "expected_behavior": {
+      "initial_status": "completed",
+      "hitl_triggered": false,
+      "user_action": "None required",
+      "final_status": "completed",
+      "expected_outcome": "Intake triage gate immediately blocks the request as out-of-scope with zero Qdrant/SQL/MCP tool calls."
+    }
+  }
+]
