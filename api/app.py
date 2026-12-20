@@ -1,15 +1,35 @@
 from fastapi import FastAPI,HTTPException
-from src.schemas import TicketRequest,ApproveTicket
+from src.schemas import TicketRequest,ApproveTicket,HealthResponse
 import uuid
 from src.graph import graph
 from langgraph.types import Command
-
+from scripts.index_runbooks import get_qdrant_client
+from src.config import QDRANT_COLLECTION
 app = FastAPI(title="Autonomous IT Ops Resolver")
 
-@app.get("/health")
-def CheckHealth():
-    return {"status":"Working","service":"It Ops Resolver"}
+@app.get("/health", response_model=HealthResponse)
+def health_check() -> HealthResponse:
+    """Verify Qdrant connectivity and report total indexed vector points."""
+    try:
+        client = get_qdrant_client()
+        if client.collection_exists(QDRANT_COLLECTION):
+            point_count = client.count(collection_name=QDRANT_COLLECTION).count
+        else:
+            point_count = 0
 
+        return HealthResponse(
+            status="ok",
+            qdrant_connected=True,
+            collection_name=QDRANT_COLLECTION,
+            indexed_points=point_count,
+        )
+    except Exception:
+        return HealthResponse(
+            status="degraded",
+            qdrant_connected=False,
+            collection_name=QDRANT_COLLECTION,
+            indexed_points=0,
+        )
 
 @app.post("/tickets/resolve")
 def resolve_ticket(request:TicketRequest):
