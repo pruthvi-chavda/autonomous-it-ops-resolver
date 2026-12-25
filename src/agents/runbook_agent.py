@@ -38,21 +38,6 @@ def grade_and_rewrite(ticket_text: str, docs: list[str]) -> ChunkGrade:
     structured_llm = llm.with_structured_output(ChunkGrade)
     return structured_llm.invoke(prompt)
 
-
-def runbook_node(state:AgentState)-> dict:
-    
-    docs = retrieve_runbooks(state["ticket_text"])
-    for i in range(2):
-        result = grade_and_rewrite(state["ticket_text"],docs)
-
-        if result.is_relevant :
-            return {"runbook_evidence":docs}
-
-        rewrite_query = result.rewritten_query
-
-        docs = retrieve_runbooks(rewrite_query)
-    return {"runbook_evidence": docs}
-
 def runbook_node(state: AgentState) -> dict:
     query = state["ticket_text"]
     docs: list[str] = []
